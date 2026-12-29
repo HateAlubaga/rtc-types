@@ -54,10 +54,10 @@ impl TryFrom<String> for WalletId {
     }
 }
 
-impl TryFrom<&str> for WalletId {
-    type Error = Error;
+impl std::str::FromStr for WalletId {
+    type Err = Error;
 
-    fn try_from(value: &str) -> Result<Self> {
+    fn from_str(value: &str) -> Result<Self> {
         Self::parse(value)
     }
 }
