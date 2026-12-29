@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: MIT
+[package]
+name = "rtc-types"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+authors = ["HateAlubaga"]
+description = "Validated serde types and a rustls-only async client for the RustChain API"
+license = "MIT"
+repository = "https://github.com/HateAlubaga/rtc-types"
+readme = "README.md"
+keywords = ["rustchain", "blockchain", "serde", "api", "proof-of-antiquity"]
+categories = ["api-bindings", "cryptography::cryptocurrencies"]
+
+[features]
+default = ["client"]
+client = ["dep:reqwest", "dep:tokio", "dep:url"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"], optional = true }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"], optional = true }
+url = { version = "2", optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+wiremock = "0.6"
+
+[[example]]
+name = "basic"
+required-features = ["client"]
+
+[package.metadata.docs.rs]
+all-features = true
